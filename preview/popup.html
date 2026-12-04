@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callout popup (preview, sample data)</title>
+<link rel="stylesheet" href="../popup/popup.css">
+</head>
+<body>
+<script type="module">
+  // The real popup markup and script on a stand-in for chrome.*. ?state=out for signed out, &axiom=ok, &setup=1
+  import "./stub.js";
+  const html = await (await fetch("../popup/popup.html")).text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelector("script")?.remove();
+  for (const img of doc.querySelectorAll("img")) img.src = new URL(img.getAttribute("src"), new URL("../popup/", location.href)).href;
+  document.body.append(...doc.body.children);
+  await import("../popup/popup.js");
+  setTimeout(() => (document.body.dataset.ready = "1"), 400);
+</script>
+</body>
+</html>

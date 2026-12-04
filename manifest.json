@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Callout",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "Post a pump.fun callout from an Axiom coin page without leaving the chart.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": ["storage", "scripting", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "https://*.pump.fun/*",
+    "https://*.axiom.trade/*",
+    "https://api.dexscreener.com/*"
+  ],
+  "background": {
+    "service_worker": "src/worker/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.axiom.trade/*"],
+      "js": ["src/page/loader.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/config.js", "src/page/*"],
+      "matches": ["https://*.axiom.trade/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Callout",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  }
+}

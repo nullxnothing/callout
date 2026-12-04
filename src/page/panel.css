@@ -1,0 +1,429 @@
+/*
+ * The Callout panel. It borrows the look of the terminal it sits on: one dark surface, 1px
+ * hairlines, 4px corners, a full pill for the one key that posts, Geist at 12/16 and 14/18,
+ * three text greys, colour only for go (green) and trouble (red). Spacing: 4, 8, 12, 16.
+ *
+ * Folded, it is a small pill on the chart. Open, it is a header (the drag handle), the note
+ * and the post key. Rarely used things sit behind the more key.
+ */
+:host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+
+  --surface: rgb(35 35 35);
+  --well: rgb(24 24 24);
+  --line: rgb(42 42 42);
+  --line-strong: rgb(46 46 46);
+  --hover: rgb(46 46 46 / 0.6);
+  --ink-1: rgb(242 242 242);
+  --ink-2: rgb(191 191 191);
+  --ink-3: rgb(145 145 145);
+  --go: rgb(103 210 131);
+  --go-hover: rgb(120 226 146);
+  --trouble: rgb(253 115 109);
+  --on-go: #090909;
+  --ring: rgb(191 191 191 / 0.7);
+  --corner: 4px;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  font-family: Geist, Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-2);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.panel {
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  overflow: hidden;
+}
+
+/* Header: the drag handle. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 4px 0 8px;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+.pic {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: var(--corner);
+  background: var(--line-strong);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cap {
+  flex: 0 0 auto;
+  color: var(--ink-3);
+}
+
+/* Sign-in: a dot when signed in (the name is in its tooltip), a short link when not. */
+.who {
+  flex: 0 0 auto;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.who[data-state="in"] {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--go);
+}
+
+.who a {
+  color: var(--trouble);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.icon-key {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.icon-key svg {
+  fill: currentColor;
+}
+
+.icon-key:hover,
+.icon-key[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+/* Folded: a pill with the coin, the sign-in dot and an open key. Press or drag it. */
+.panel[data-folded] {
+  width: auto;
+  border-radius: 9999px;
+}
+
+.panel[data-folded] .bar {
+  cursor: pointer;
+}
+
+.panel[data-folded] .name {
+  max-width: 140px;
+}
+
+.panel[data-folded] .cap,
+.panel[data-folded] [data-p="more"],
+.panel[data-folded] .body {
+  display: none;
+}
+
+.panel[data-folded] .who {
+  margin-right: 0;
+}
+
+.panel[data-folded] .icon-key {
+  border-radius: 9999px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+
+/* Your callout on this coin. */
+.mine {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mine-head {
+  font-weight: 500;
+  color: var(--go);
+}
+
+.mine-note {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  gap: 4px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.counts div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.counts dt {
+  color: var(--ink-3);
+}
+
+.counts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.live {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.live[data-on] {
+  color: var(--go);
+}
+
+/* The note, with its tool row joined underneath. */
+.field {
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  background: var(--well);
+  transition: border-color 0.15s;
+}
+
+.field:focus-within {
+  border-color: var(--ink-3);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-1);
+  font: inherit;
+  font-weight: 500;
+  resize: vertical;
+  outline: none;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.field-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 8px 0 2px;
+}
+
+.count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.attached {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attached img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--corner);
+  background: var(--line-strong);
+  object-fit: cover;
+}
+
+.attached span {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The key that posts. */
+.go {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--go);
+  color: var(--on-go);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.go:hover {
+  background: var(--go-hover);
+}
+
+.go:active {
+  transform: translateY(1px);
+}
+
+.go:disabled {
+  background: rgb(103 210 131 / 0.2);
+  color: rgb(103 210 131 / 0.5);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.key {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.key:hover {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+.line {
+  margin: 0;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.line:empty {
+  display: none;
+}
+
+.line[data-tone="good"] {
+  color: var(--go);
+}
+
+.line[data-tone="bad"] {
+  color: var(--trouble);
+}
+
+/* Behind the more key: a mint by hand, the starter note, the maker. */
+.extras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  background: var(--well);
+  color: var(--ink-1);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input[data-p="mint"] {
+  font-family: var(--mono);
+}
+
+input[type="text"]:focus {
+  border-color: var(--ink-3);
+}
+
+.by {
+  justify-content: space-between;
+  color: var(--ink-3);
+}
+
+.by a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+}
+
+.by a:hover {
+  color: var(--ink-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .go:active {
+    transform: none;
+  }
+}

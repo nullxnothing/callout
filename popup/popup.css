@@ -1,0 +1,258 @@
+/*
+ * Toolbar popup and first-run page. Same look as the panel on the chart (src/content/overlay.css): Axiom's
+ * 35 grey surface, 1px hairlines in 42/46, radius 4, Geist 12/16 and 14/18, three text greys, buy green.
+ * Spacing scale: 4, 8, 12, 16.
+ */
+:root {
+  --ground: rgb(24 24 24);
+  --surface: rgb(35 35 35);
+  --stroke: rgb(42 42 42);
+  --stroke-2: rgb(46 46 46);
+  --hover: rgb(46 46 46 / 0.6);
+  --text-1: rgb(242 242 242);
+  --text-2: rgb(191 191 191);
+  --text-3: rgb(145 145 145);
+  --increase: rgb(103 210 131);
+  --decrease: rgb(253 115 109);
+  --on-accent: #090909;
+  --focus: rgb(191 191 191 / 0.7);
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--surface);
+  color: var(--text-2);
+  font: 12px/16px Geist, "Geist Variable", Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  padding: 12px;
+}
+
+/* First run: the same card, alone on the page. */
+body.setup {
+  display: grid;
+  place-items: center;
+  width: auto;
+  min-height: 100vh;
+  background: var(--ground);
+}
+
+body.setup .card {
+  width: 360px;
+  padding: 16px;
+  border: 1px solid var(--stroke-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+h1 {
+  margin: 0 auto 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.version {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.lede {
+  margin: 8px 0 12px;
+  color: var(--text-3);
+}
+
+/* Setup steps: number, what to do, where it stands. */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--stroke);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 50%;
+  color: var(--text-3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.step[data-state="ok"] .mark {
+  border-color: var(--increase);
+  background: var(--increase);
+  color: var(--on-accent);
+  font-size: 0;
+}
+
+.step[data-state="ok"] .mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 5px;
+  border-left: 1.5px solid var(--on-accent);
+  border-bottom: 1.5px solid var(--on-accent);
+  transform: translate(-50%, -70%) rotate(-45deg);
+}
+
+.step[data-state="todo"] .mark {
+  border-color: var(--text-3);
+  color: var(--text-1);
+}
+
+.step-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.step-title {
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.step-note {
+  color: var(--text-3);
+}
+
+.step[data-state="ok"] .step-note {
+  color: var(--increase);
+}
+
+.step-act,
+button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--stroke-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.step-act:hover,
+button:hover {
+  background: var(--hover);
+  color: var(--text-1);
+}
+
+.step-act:active,
+button:active {
+  background: var(--stroke-2);
+}
+
+.step-act:focus-visible,
+button:focus-visible,
+.foot a:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#status {
+  margin-top: 8px;
+  color: var(--text-3);
+}
+
+#status:empty {
+  display: none;
+}
+
+#status.ok {
+  color: var(--increase);
+}
+
+#status.err {
+  color: var(--decrease);
+}
+
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--text-3);
+}
+
+.foot a {
+  flex: none;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+}
+
+.foot a:hover {
+  color: var(--text-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

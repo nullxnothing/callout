@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callout panel (preview, sample data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* A dark ground standing in for the chart behind the panel. */
+  html, body { margin: 0; height: 100%; background: #181818; font-family: Geist, sans-serif; color: rgb(145 145 145); }
+  .label { margin: 0; padding: 16px; font-size: 12px; line-height: 16px; }
+</style>
+</head>
+<body>
+<p class="label">Callout panel running its real code with sample data. Nothing is sent. ?state=ready | mine | out | notfound, &amp;open=1, &amp;more=1</p>
+<script type="module">
+  import { sample } from "./stub.js";
+  history.replaceState(null, "", `${location.pathname.replace(/[^/]*$/, "")}meme/${sample.coin.mint}${location.search}`);
+  const { start } = await import("../src/page/main.js");
+  await start();
+  const host = document.getElementById("callout-panel");
+  Object.assign(host.style, { left: "24px", top: "64px", right: "auto" });
+  if (new URLSearchParams(location.search).has("more")) host.shadowRoot.querySelector('[data-p="more"]').click();
+  setTimeout(() => (document.body.dataset.ready = "1"), 300);
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><mask id="m"><rect width="128" height="128" fill="#fff"/><rect x="60.5" y="30" width="7" height="68" fill="#000"/></mask></defs>
+      <g transform="rotate(-45 64 64)" mask="url(#m)"><rect x="10" y="38" width="108" height="52" rx="26" fill="#7AD97F"/></g></svg>

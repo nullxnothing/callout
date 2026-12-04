@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Callout</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <img class="logo" src="../icons/48.png" alt="" width="24" height="24" />
+        <h1>Callout</h1>
+        <span class="version" id="version"></span>
+      </header>
+      <p class="lede">Post pump.fun callouts from your Axiom chart. Three steps to set up.</p>
+
+      <ol class="steps">
+        <li class="step" id="step-pump" data-state="checking">
+          <span class="mark" aria-hidden="true">1</span>
+          <div class="step-text">
+            <span class="step-title">Sign in to pump.fun</span>
+            <span class="step-note" id="pump-note">Checking...</span>
+          </div>
+          <a class="step-act" id="pump-act" href="https://pump.fun" target="_blank" rel="noopener" hidden>Open</a>
+        </li>
+        <li class="step" id="step-axiom" data-state="checking">
+          <span class="mark" aria-hidden="true">2</span>
+          <div class="step-text">
+            <span class="step-title">Open a coin on Axiom</span>
+            <span class="step-note" id="axiom-note">Checking...</span>
+          </div>
+          <a class="step-act" id="axiom-act" href="https://axiom.trade" target="_blank" rel="noopener" hidden>Open</a>
+        </li>
+        <li class="step" id="step-press" data-state="info">
+          <span class="mark" aria-hidden="true">3</span>
+          <div class="step-text">
+            <span class="step-title">Press the pill on the chart</span>
+            <span class="step-note">The note is filled in. Your pump.fun wallet must hold $1 or more of the coin.</span>
+          </div>
+        </li>
+      </ol>
+
+      <div class="keys">
+        <button id="recheck" type="button">Recheck</button>
+        <button id="reset-pos" type="button">Reset panel position</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <footer class="foot">
+        <span>Posts only when you press. No wallet or key access.</span>
+        <a id="by" href="https://x.com/Nullxnothing" target="_blank" rel="noopener">by @Nullxnothing</a>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
