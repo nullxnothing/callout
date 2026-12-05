@@ -11,8 +11,6 @@ export const COIN_PATH = /\/(?:meme|token)\/([1-9A-HJ-NP-Za-km-z]{32,44})/;
 
 export const NOTE_LIMIT = 280;
 export const IMAGE_LIMIT = 8 * 1024 * 1024;
-/** What a new callout says until you change it under More. */
-export const STARTER_NOTE = "this one is good";
 
 export const MAKER = { label: "by @Nullxnothing", url: "https://x.com/Nullxnothing" };
 

@@ -1,8 +1,8 @@
 {
   "name": "callout",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": { "test": "node --test test/worker.test.mjs" }
+  "scripts": { "test": "node --test test/worker.test.mjs test/notes.test.mjs" }
 }

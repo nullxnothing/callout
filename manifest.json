@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Callout",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "120",
   "description": "Post a pump.fun callout from an Axiom coin page without leaving the chart.",
   "icons": {

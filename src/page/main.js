@@ -2,7 +2,8 @@
  * Runs on Axiom. Watches which coin page is open, keeps the panel and the trade key in step
  * with it, and posts only when you press.
  */
-import { COIN_PATH, KEYS, STARTER_NOTE } from "../config.js";
+import { COIN_PATH, KEYS } from "../config.js";
+import { pickNote } from "./notes.js";
 import { Panel } from "./panel.js";
 import { ask } from "./text.js";
 import { TradeKey } from "./tradekey.js";
@@ -10,7 +11,9 @@ import { TradeKey } from "./tradekey.js";
 const STATS_EVERY_MS = 5000;
 
 const state = { address: null, mint: null, coin: null, who: null, mine: null, live: false, busy: false, gone: false, failed: false, line: null };
-let starter = STARTER_NOTE;
+/** Your own saved note. Empty means a different note from the list for each coin. */
+let starter = "";
+let offered = "";
 let turn = 0;
 let panel;
 let tradeKey;
@@ -31,6 +34,12 @@ function lost(answer) {
   say("Callout was updated. Refresh this page.", "bad");
   draw();
   return true;
+}
+
+function starterNote() {
+  if (starter) return starter;
+  offered = pickNote(offered);
+  return offered;
 }
 
 async function refresh() {
@@ -55,7 +64,7 @@ function take(coin) {
   state.mine = null;
   state.failed = false;
   say("");
-  panel.setNote(starter);
+  panel.setNote(starterNote());
   panel.clearImage();
   draw();
   return refresh();
@@ -127,16 +136,17 @@ async function pollStats() {
 
 export async function start() {
   const saved = await chrome.storage.local.get([KEYS.place, KEYS.folded, KEYS.starter]);
-  if (typeof saved[KEYS.starter] === "string") starter = saved[KEYS.starter];
+  if (typeof saved[KEYS.starter] === "string") starter = saved[KEYS.starter].trim();
 
   panel = new Panel({
     post,
     useMint,
     saveStarter(text) {
+      const untouched = !panel.note.trim() || panel.note === offered || panel.note === starter;
       starter = text;
       chrome.storage.local.set({ [KEYS.starter]: text });
-      if (!state.mine && !panel.note.trim()) panel.setNote(text);
-      say("Starter note saved.", "good");
+      if (!state.mine && state.mint && untouched) panel.setNote(starterNote());
+      say(text ? "Starter note saved." : "A different note for each coin.", "good");
       draw();
     },
     folded(folded) {

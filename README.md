@@ -25,7 +25,7 @@ A setup page opens and checks the two things Callout needs: that you are signed 
 ![The callout landing in Axiom's Callouts tab](docs/demo.gif)
 
 - **Updates.** Once you have called a coin, the same key posts an update to that callout.
-- **Your note.** New callouts start with a note so one press is enough. Change it under the three dots: type a new starter note and press Save.
+- **Your note.** New callouts start with a short note so one press is enough, a different one for each coin. Edit it before you post, or set your own under the three dots: type a starter note and press Save. Save it empty to go back to a different note each time.
 - **From Instant Trade.** A small pill key sits in Axiom's Instant Trade window. One press posts the callout for the open coin.
 - **Move it.** Drag the panel by its header. The toolbar popup has a reset.
 - **Wrong coin?** Paste the mint under the three dots and press Use.
