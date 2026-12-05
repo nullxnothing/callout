@@ -1,16 +1,18 @@
-# Callout
+# Callout: post pump.fun callouts from Axiom
 
-Post pump.fun callouts from your Axiom chart. One press, without leaving the trade.
+Post pump.fun callouts from your Axiom chart. One press, without leaving the trade. Free and open source.
 
 ![Callout on an Axiom chart](docs/hero.png)
 
 Callout is a small browser extension for Chrome and Brave. It puts a pill on every Axiom coin page. Press it, press **Call out**, and your callout is live on pump.fun with the note you set. Press again later to add an update.
 
+It is for Solana memecoin traders who trade on [Axiom](https://axiom.trade) and want their calls on pump.fun, where callouts are what [Callout Rewards](https://pump.fun/docs/callout-reward-terms) are paid on, without opening a second tab for every coin.
+
 ## Install
 
 It takes about two minutes. A Chrome Web Store listing is on the way; until then, load it by hand:
 
-1. [Download the ZIP](https://github.com/nullxnothing/callout/archive/refs/heads/main.zip) and unzip it.
+1. [Download callout.zip](https://github.com/nullxnothing/callout/releases/latest/download/callout.zip) and unzip it.
 2. Open `chrome://extensions` (in Brave: `brave://extensions`) and turn on **Developer mode**, top right.
 3. Click **Load unpacked** and pick the unzipped folder.
 
